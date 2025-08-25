@@ -131,6 +131,8 @@ CONST_PREFS_DICT = {
     "safebrowsing.enhanced":False,
     "sync.autofill_wallet_import_enabled_migrated":False,
     "translate":{"enabled": False}}
+GOOGLE_LOGIN_DONE = False
+
 
 warnings.simplefilter('ignore',InsecureRequestWarning)
 ssl._create_default_https_context = ssl._create_unverified_context
@@ -10744,6 +10746,74 @@ def facebook_main(driver, config_dict):
     if len(facebook_account) > 4:
         facebook_login(driver, facebook_account, facebook_password)
         time.sleep(2)
+        
+def google_main(driver, config_dict):
+    """
+    Mirrors facebook_main(): reads config, resolves password (plaintext -> encrypted),
+    then performs login if the current page is a Google sign-in page.
+    """
+    google_account = config_dict["advanced"].get("google_account", "").strip()
+    # prefer plaintext field, like facebook_main does for FB
+    google_password = config_dict["advanced"].get("google_password_plaintext", "").strip()
+    if google_password == "":
+        # fall back to encrypted field if present
+        enc = config_dict["advanced"].get("google_password", "")
+        if enc:
+            try:
+                google_password = util.decryptMe(enc)
+            except Exception:
+                google_password = ""
+
+    if len(google_account) > 4 and is_on_google_login(driver):
+        google_login(driver, google_account, google_password)
+
+def is_on_google_login(driver):
+    """
+    Detect Google sign-in URLs.
+    """
+    try:
+        url = driver.current_url.lower()
+    except Exception:
+        return False
+    return (
+        "accounts.google.com" in url
+        or "signin" in url and "google" in url
+    )
+
+def google_login(driver, email, password, wait_sec=10):
+    global GOOGLE_LOGIN_DONE
+    if not email or not password or GOOGLE_LOGIN_DONE:
+        return
+
+    w = WebDriverWait(driver, wait_sec)
+    try:
+        # 1) Email
+        email_box = w.until(EC.presence_of_element_located((By.ID, "identifierId")))
+        email_box.clear()
+        email_box.send_keys(email)
+
+        # identifierNext can be a div[role=button] or button inside the container
+        next1 = w.until(EC.element_to_be_clickable((
+            By.CSS_SELECTOR,
+            "#identifierNext, #identifierNext button, #identifierNext div[role='button']"
+        )))
+        next1.click()
+
+        # 2) Password
+        pwd_box = w.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='password']")))
+        pwd_box.clear()
+        pwd_box.send_keys(password)
+
+        next2 = w.until(EC.element_to_be_clickable((
+            By.CSS_SELECTOR,
+            "#passwordNext, #passwordNext button, #passwordNext div[role='button']"
+        )))
+        next2.click()
+
+        GOOGLE_LOGIN_DONE = True
+    except Exception as e:
+        print("Google login failed:", e)
+
 
 def get_current_url(driver):
     DISCONNECTED_MSG = ': target window already closed'
@@ -10863,6 +10933,20 @@ def resize_window(driver, config_dict):
                 position_left = int(size_array[0]) * int(size_array[2])
             driver.set_window_size(int(size_array[0]), int(size_array[1]))
             driver.set_window_position(position_left, 30)
+
+def maybe_click_account_chooser(driver, email, wait_sec=5):
+    try:
+        w = WebDriverWait(driver, wait_sec)
+        chooser = w.until(EC.presence_of_all_elements_located((
+            By.CSS_SELECTOR, "div[data-identifier]"
+        )))
+        for el in chooser:
+            if email.lower() in (el.get_attribute("data-identifier") or "").lower():
+                el.click()
+                return True
+    except Exception:
+        pass
+    return False
 
 
 def main(args):
@@ -11008,6 +11092,12 @@ def main(args):
         facebook_login_url = 'https://www.facebook.com/login.php?'
         if url[:len(facebook_login_url)]==facebook_login_url:
             facebook_main(driver, config_dict)
+        
+        # for google signin
+        if is_on_google_login(driver):
+            google_main(driver, config_dict)
+
+
 
 def cli():
     parser = argparse.ArgumentParser(

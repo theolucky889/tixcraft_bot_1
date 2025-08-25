@@ -243,6 +243,31 @@ async def nodriver_facebook_login(tab, facebook_account, facebook_password):
             print("send_keys fail.")
             print(e)
             pass
+        
+async def nodriver_google_login(tab, google_account, google_password):
+    if tab:
+        try:
+            # Input email
+            email = await tab.query_selector("#identifierId")
+            if email:
+                await email.send_keys(google_account)
+                next_btn = await tab.query_selector("#identifierNext button")
+                if next_btn:
+                    await next_btn.click()
+                await tab.wait(2)
+
+            # Input password
+            password = await tab.query_selector("input[type='password']")
+            if password:
+                await password.send_keys(google_password)
+                pass_btn = await tab.query_selector("#passwordNext button")
+                if pass_btn:
+                    await pass_btn.click()
+                await tab.wait(2)
+
+        except Exception as e:
+            print("Google login failed:", e)
+
 
 
 async def nodriver_kktix_signin(tab, url, config_dict):

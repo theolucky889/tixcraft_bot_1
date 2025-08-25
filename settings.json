@@ -1,7 +1,7 @@
 {
     "homepage": "https://tixcraft.com",
     "browser": "chrome",
-    "language": "\u7e41\u9ad4\u4e2d\u6587",
+    "language": "English",
     "ticket_number": 2,
     "ocr_captcha": {
         "enable": true,
@@ -59,6 +59,7 @@
         "ticket_password": "",
         "udn_password": "",
         "ticketplus_password": "",
+        "google_password_plaintext": "",
         "facebook_password_plaintext": "",
         "kktix_password_plaintext": "",
         "fami_password_plaintext": "",

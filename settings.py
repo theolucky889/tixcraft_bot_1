@@ -2436,6 +2436,22 @@ def AutofillTab(root, config_dict, language_code, UI_PADDING_X):
     txt_facebook_password_value = StringVar(frame_group_header, value=util.decryptMe(config_dict["advanced"]["facebook_password"].strip()))
     txt_facebook_password = Entry(frame_group_header, width=15, textvariable = txt_facebook_password_value, show="*")
     txt_facebook_password.grid(column=2, row=group_row_count, sticky = W)
+    
+    group_row_count +=1
+
+    global lbl_google_account
+    lbl_google_account = Label(frame_group_header, text=translate[language_code]['google_account'])
+    lbl_google_account.grid(column=0, row=group_row_count, sticky = E)
+
+    global txt_google_account
+    txt_google_account_value = StringVar(frame_group_header, value=config_dict["advanced"]["google_account"].strip())
+    txt_google_account = Entry(frame_group_header, width=15, textvariable = txt_google_account_value)
+    txt_google_account.grid(column=1, row=group_row_count, sticky = W)
+
+    global txt_google_password
+    txt_google_password_value = StringVar(frame_group_header, value=util.decryptMe(config_dict["advanced"]["google_password"].strip()))
+    txt_google_password = Entry(frame_group_header, width=15, textvariable = txt_google_password_value, show="*")
+    txt_google_password.grid(column=2, row=group_row_count, sticky = W)
 
     group_row_count +=1
 
