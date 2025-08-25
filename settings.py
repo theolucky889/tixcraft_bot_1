@@ -183,6 +183,7 @@ def load_translate():
 
     en_us["tixcraft_sid"] = 'Tixcraft family cookie SID'
     en_us["ibon_ibonqware"] = 'ibon cookie ibonqware'
+    en_us["google_account"] = 'Google Account'
     en_us["facebook_account"] = 'Facebook account'
     en_us["kktix_account"] = 'KKTIX account'
     en_us["fami_account"] = 'FamiTicket account'
@@ -195,6 +196,7 @@ def load_translate():
     en_us["ticketplus_account"] = 'TicketPlus account'
 
     en_us["password"] = 'Password'
+    en_us["google_password"] = 'Google Password'
     en_us["facebook_password"] = 'Facebook password'
     en_us["kktix_password"] = 'KKTIX password'
     en_us["fami_password"] = 'FamiTicket password'
@@ -626,6 +628,7 @@ def get_default_config():
 
     config_dict["advanced"]["tixcraft_sid"] = ""
     config_dict["advanced"]["ibonqware"] = ""
+    config_dict["advanced"]["google_account"] = ""
     config_dict["advanced"]["facebook_account"] = ""
     config_dict["advanced"]["kktix_account"] = ""
     config_dict["advanced"]["fami_account"] = ""
@@ -637,6 +640,7 @@ def get_default_config():
     config_dict["advanced"]["udn_account"] = ""
     config_dict["advanced"]["ticketplus_account"] = ""
 
+    config_dict["advanced"]["google_password"] = ""
     config_dict["advanced"]["facebook_password"] = ""
     config_dict["advanced"]["kktix_password"] = ""
     config_dict["advanced"]["fami_password"] = ""
@@ -648,6 +652,7 @@ def get_default_config():
     config_dict["advanced"]["udn_password"] = ""
     config_dict["advanced"]["ticketplus_password"] = ""
 
+    config_dict["advanced"]["google_password_plaintext"] = ""
     config_dict["advanced"]["facebook_password_plaintext"] = ""
     config_dict["advanced"]["kktix_password_plaintext"] = ""
     config_dict["advanced"]["fami_password_plaintext"] = ""
@@ -800,6 +805,7 @@ def btn_save_act(slience_mode=False):
 
     global txt_tixcraft_sid
     global txt_ibon_ibonqware
+    global txt_google_account
     global txt_facebook_account
     global txt_kktix_account
     global txt_fami_account
@@ -811,6 +817,7 @@ def btn_save_act(slience_mode=False):
     global txt_udn_account
     global txt_ticketplus_account
 
+    global txt_google_password
     global txt_facebook_password
     global txt_kktix_password
     global txt_fami_password
@@ -1022,6 +1029,7 @@ def btn_save_act(slience_mode=False):
         config_dict["advanced"]["tixcraft_sid"] = txt_tixcraft_sid.get().strip()
         config_dict["advanced"]["ibonqware"] = txt_ibon_ibonqware.get().strip()
         
+        config_dict["advanced"]["google_account"] = txt_google_account.get().strip()
         config_dict["advanced"]["facebook_account"] = txt_facebook_account.get().strip()
         config_dict["advanced"]["kktix_account"] = txt_kktix_account.get().strip()
         config_dict["advanced"]["fami_account"] = txt_fami_account.get().strip()
@@ -1033,6 +1041,7 @@ def btn_save_act(slience_mode=False):
         config_dict["advanced"]["udn_account"] = txt_udn_account.get().strip()
         config_dict["advanced"]["ticketplus_account"] = txt_ticketplus_account.get().strip()
 
+        config_dict["advanced"]["google_password"] = txt_google_password.get().strip()
         config_dict["advanced"]["facebook_password"] = txt_facebook_password.get().strip()
         config_dict["advanced"]["kktix_password"] = txt_kktix_password.get().strip()
         config_dict["advanced"]["fami_password"] = txt_fami_password.get().strip()
@@ -1047,6 +1056,7 @@ def btn_save_act(slience_mode=False):
         config_dict["advanced"]["tixcraft_sid"] = config_dict["advanced"]["tixcraft_sid"]
         config_dict["advanced"]["ibonqware"] = config_dict["advanced"]["ibonqware"]
 
+        config_dict["advanced"]["google_password"] = util.encryptMe(config_dict["advanced"]["google_password"])
         config_dict["advanced"]["facebook_password"] = util.encryptMe(config_dict["advanced"]["facebook_password"])
         config_dict["advanced"]["kktix_password"] = util.encryptMe(config_dict["advanced"]["kktix_password"])
         config_dict["advanced"]["fami_password"] = util.encryptMe(config_dict["advanced"]["fami_password"])
@@ -1425,6 +1435,7 @@ def applyNewLanguage():
 
     global lbl_tixcraft_sid
     global lbl_ibon_ibonqware
+    global lbl_google_account
     global lbl_facebook_account
     global lbl_kktix_account
     global lbl_fami_account
@@ -1437,6 +1448,7 @@ def applyNewLanguage():
     global lbl_ticketplus_account
 
     global lbl_password
+    global lbl_google_password
     global lbl_facebook_password
     global lbl_kktix_password
     global lbl_fami_password
@@ -1456,6 +1468,7 @@ def applyNewLanguage():
 
     lbl_tixcraft_sid.config(text=translate[language_code]["tixcraft_sid"])
     lbl_ibon_ibonqware.config(text=translate[language_code]["ibon_ibonqware"])
+    lbl_google_account.config(text=translate[language_code]["google_account"])
     lbl_facebook_account.config(text=translate[language_code]["facebook_account"])
     lbl_kktix_account.config(text=translate[language_code]["kktix_account"])
     lbl_fami_account.config(text=translate[language_code]["fami_account"])
